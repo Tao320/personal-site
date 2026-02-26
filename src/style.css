@@ -1,0 +1,135 @@
+/* 温柔蓝米配色 */
+:root {
+  /* 主背景 - 温暖米白 */
+  --color-bg: #EFE4D4;
+  --color-bg-alt: #D8C9BA;
+  
+  /* 主色调 - 柔和蓝 */
+  --color-primary: #A8BEDF;
+  --color-primary-dark: #7A9BC4;
+  --color-primary-light: #C7D5E8;
+  
+  /* 强调色 - 深蓝 */
+  --color-accent: #7A9BC4;
+  --color-accent-light: #A8BEDF;
+  --color-accent-dark: #5A7BA4;
+  
+  /* 辅助色 */
+  --color-secondary: #C7D5E8;
+  --color-secondary-light: #D8E4F2;
+  
+  /* 文字色 */
+  --color-text: #3D4A5C;
+  --color-text-light: #5D6A7C;
+  --color-text-muted: #8D9AAC;
+  
+  /* 纯色 */
+  --color-white: #FDFBF7;
+  --color-shadow: rgba(168, 190, 223, 0.2);
+  --color-shadow-strong: rgba(61, 74, 92, 0.08);
+  
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, #A8BEDF 0%, #C7D5E8 100%);
+  --gradient-accent: linear-gradient(135deg, #7A9BC4 0%, #A8BEDF 100%);
+  --gradient-secondary: linear-gradient(135deg, #C7D5E8 0%, #EFE4D4 100%);
+  --gradient-hero: linear-gradient(135deg, #EFE4D4 0%, #FDFBF7 100%);
+
+  --font-main: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);
+  border-radius: 5px;
+  border: 2px solid var(--color-bg-alt);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* 选中文本样式 */
+::selection {
+  background: var(--color-primary-light);
+  color: var(--color-text);
+}
+
+/* 全局动画类 */
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
